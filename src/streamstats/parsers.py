@@ -70,7 +70,7 @@ def read_csv_file(path: Path, skip_invalid: bool, analyzer):
                         f"Пропущена строка {line_no} в файле {file_path.name}: {e}"
                     )
 
-                    yield None
+                    continue
 
                 else:
                     raise e

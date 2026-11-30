@@ -22,7 +22,7 @@ def validate_and_create_event(raw_data: Dict[str, Any]) -> Event:
 
     #проверка что был передан словарь
     if not isinstance(raw_data, dict):
-        raise InvalidEventError("Событие должно быть JSON-объектом")
+        raise InvalidEventError("Событие должно быть словарем")
 
     #наличие обязательных полей
     for field in REQUIRED_FIELDS:
@@ -32,7 +32,7 @@ def validate_and_create_event(raw_data: Dict[str, Any]) -> Event:
 
 
     #извлечение полей
-    level = raw_data["level"]
+    level = raw_data["level"].strip()
     source = raw_data["source"].strip()
     message = raw_data["message"]
 
